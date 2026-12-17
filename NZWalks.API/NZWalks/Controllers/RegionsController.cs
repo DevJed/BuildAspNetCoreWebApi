@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NZWalks.CustomActionFilters;
 using NZWalks.Data;
@@ -11,6 +12,7 @@ namespace NZWalks.Controllers
     // https://localhost:1234/api/regions will be pointing at the RegionsController
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize] // Has to be accessed though an Authorized User (JWT Token)
     public class RegionsController : ControllerBase
     {
         private readonly NzWalksDbContext _dbContext;
